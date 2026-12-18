@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d1b">
+  <title>Eman Zahid Portfolio</title>
+  <meta name="claude:search" content="Dark purple tech portfolio of Eman Zahid, a computer science student. A cursor-following light and comet trail, glowing cards, a robot guide and terminal-style text. Pages for about, education, skills, nine projects, achievements and contact. Similar to a hacker terminal or sci-fi dashboard portfolio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <canvas class="stars" id="starCanvas" aria-hidden="true"></canvas>
+  <div class="bg-scan" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="cursor-light" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="grid-lit" aria-hidden="true"></div>
+  <canvas class="trail" id="trailCanvas" aria-hidden="true"></canvas>
+
+  <!-- BOOT SCREEN -->
+  <div class="boot" id="boot" role="status" aria-label="Loading portfolio">
+    <div class="boot-box">
+      <pre class="boot-log" id="bootLog"></pre>
+      <div class="boot-bar"><i id="bootFill"></i></div>
+      <button class="boot-skip" id="bootSkip" type="button">skip →</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" data-page="home" aria-label="Eman, back to home">
+      <span class="brand-text" id="brandText">EMAN<span class="brand-dot">.</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="navMenu" aria-label="Main navigation">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="about">About me</button>
+      <button class="nav-link" data-page="education">Education</button>
+      <button class="nav-link" data-page="skills">Skills</button>
+      <button class="nav-link" data-page="projects">Projects</button>
+      <button class="nav-link" data-page="achievements">Achievements</button>
+      <button class="nav-link" data-page="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="home">
+      <div class="home-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span> COMPUTER SCIENCE STUDENT</div>
+          <h1 class="name-fx" id="heroName" aria-label="Eman Zahid">
+            <span class="name-main" aria-hidden="true"><span class="n-first" data-text="Eman">Eman</span> <span class="n-last" data-text="Zahid">Zahid</span></span>
+            <span class="name-gl gl-a" aria-hidden="true">Eman Zahid</span>
+            <span class="name-gl gl-b" aria-hidden="true">Eman Zahid</span>
+            <span class="name-scan" aria-hidden="true"></span>
+            <span class="name-frame" aria-hidden="true"></span>
+          </h1>
+          <h2 class="role-line"><span id="typed" aria-live="off"></span><span class="caret"></span></h2>
+          <p class="hero-description">A CS student who codes, designs and leads. From game development to robotics research, I turn ideas into working projects and guide teams to finish them. I'm just as comfortable presenting an idea to a room as building it behind the screen.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-page="projects"><span>View projects</span> <b>↗</b></button>
+            <button class="secondary-btn" data-page="about">About me</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="radar"></div>
+          <svg class="ring ring-a" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="196" fill="none" stroke-width="1.2" stroke-dasharray="2 9"/></svg>
+          <svg class="ring ring-b" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="168" fill="none" stroke-width="2" stroke-dasharray="90 40 14 40"/></svg>
+          <svg class="ring ring-c" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="138" fill="none" stroke-width="1" stroke-dasharray="3 5"/><circle cx="200" cy="62" r="4" class="ring-dot"/></svg>
+          <div class="orbit-sat sat-one"><i></i></div>
+          <div class="orbit-sat sat-two"><i></i></div>
+          <div class="hero-glow"></div>
+
+          <div class="floating-label label-top"><span class="status-dot"></span> creative_coding</div>
+          <div class="floating-label label-bottom">level 05 · in progress</div>
+
+          <div class="robot-stage">
+            <div class="scan-beam"></div>
+            <div class="holo-base"><i></i><i></i><i></i></div>
+            <div class="robot-shadow"></div>
+            <div class="robot" id="guideRobot" role="button" tabindex="0" aria-label="Talk to the robot guide">
+              <div class="robot-rig">
+                <div class="robot-antenna"><i></i><b></b></div>
+                <div class="robot-ear ear-left"><u></u></div>
+                <div class="robot-ear ear-right"><u></u></div>
+                <div class="robot-head">
+                  <div class="robot-face">
+                    <div class="robot-eyes"><span class="robot-eye"></span><span class="robot-eye"></span></div>
+                    <span class="robot-mouth"></span>
+                    <span class="robot-scan"></span>
+                  </div>
+                </div>
+                <div class="robot-neck"></div>
+                <div class="robot-body">
+                  <span class="robot-led led-a"></span>
+                  <span class="robot-led led-b"></span>
+                  <span class="robot-core"><em></em></span>
+                  <span class="robot-body-line"></span>
+                </div>
+                <div class="robot-arm arm-left"></div>
+                <div class="robot-arm arm-right"><span></span></div>
+                <div class="robot-leg leg-left"></div>
+                <div class="robot-leg leg-right"></div>
+                <div class="robot-foot foot-left"></div>
+                <div class="robot-foot foot-right"></div>
+                <div class="robot-beam"></div>
+              </div>
+            </div>
+            <div class="robot-speech" id="robotSpeech" aria-live="polite">
+              <span class="speech-dot"></span>
+              Hi! I'm your guide. Let's explore Eman's portfolio!
+            </div>
+          </div>
+
+          <div class="mini-card card-code"><span>{ }</span><small>CODE</small><div class="mc-bars"><i></i><i></i><i></i></div></div>
+          <div class="mini-card card-game"><span>◈</span><small>GAMES</small><div class="mc-bars"><i></i><i></i><i></i></div></div>
+          <div class="mini-card card-design"><span>◇</span><small>DESIGN</small><div class="mc-bars"><i></i><i></i><i></i></div></div>
+          <div class="mini-card card-sec"><span>#!</span><small>SECURITY</small><div class="mc-bars"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <div class="home-bottom">
+        <span>select a module to continue</span>
+        <span class="scroll-line"></span>
+        <span class="blink">_</span>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="page" id="about">
+      <div class="page-heading">
+        <h2>A little <span>about me</span></h2>
+        <p>Turning ideas into solutions through technology, creativity, and leadership.</p>
+      </div>
+      <div class="about-grid">
+        <div class="hud about-main">
+          <div class="win-bar"><i></i><i></i><i></i><span></span></div>
+          <div class="card-body">
+          <h3>Who am I?</h3>
+          <p>
+            I'm Eman Zahid, a fifth-semester Computer Science student at
+            Muhammad Ali Jinnah University (MAJU), with a strong academic
+            background and a passion for technology, innovation and creative
+            problem-solving.
+          </p>
+          <p>
+            I believe technology is not just about writing code; it is about
+            identifying problems, thinking creatively and developing meaningful
+            solutions. My interests span Cybersecurity, Artificial Intelligence,
+            Game Development and Graphic Design.
+          </p>
+          <p>
+            I have taken leadership roles in academic projects and served as a
+            Class Representative multiple times, coordinating teams, organizing
+            tasks and ensuring successful project completion.
+          </p>
+          <p>
+            My goal is to keep growing as a Computer Science professional by
+            combining Cybersecurity and Artificial Intelligence with analytical
+            thinking, innovation and leadership.
+          </p>
+          </div>
+        </div>
+        <div class="about-side">
+          <div class="hud fact-card"><span>◎</span><div><small>field</small><strong>Computer Science</strong></div></div>
+          <div class="hud fact-card"><span>◈</span><div><small>focus</small><strong>Cybersecurity · AI · Game Development · Robotics</strong></div></div>
+          <div class="hud fact-card"><span>{}</span><div><small>approach</small><strong>Learn by creating</strong></div></div>
+          <div class="hud fact-card"><span>@</span><div><small>role</small><strong>Team Leader · CR</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION PAGE -->
+    <section class="page" id="education">
+      <div class="page-heading">
+        <h2>My <span>education</span></h2>
+        <p>Building my foundation, one semester at a time.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="hud timeline-card">
+            <span class="timeline-date">Currently studying</span>
+            <h3>Bachelor of Science in Computer Science</h3>
+            <h4>Muhammad Ali Jinnah University (MAJU), Karachi</h4>
+            <p>5th Semester · Consistent academic performance throughout my degree.</p>
+            <span class="timeline-chip">BSCS</span>
+            <span class="timeline-chip">CGPA 3.99 / 4.00</span>
+            <span class="timeline-chip">Latest GPA 4.00 / 4.00</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS PAGE -->
+    <section class="page" id="skills">
+      <div class="page-heading">
+        <h2>Skills and <span>technologies</span></h2>
+        <p>Technologies I have explored through coursework and projects.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>◈</span><h3>Programming Languages</h3></div>
+          <div class="skill-tags"><span>C++</span><span>C</span><span>Python</span><span>SQL</span><span>Assembly</span><span>HTML5</span><span>CSS3</span><span>GDScript</span></div>
+        </div>
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>{ }</span><h3>Core CS Concepts</h3></div>
+          <div class="skill-tags"><span>OOP</span><span>Data Structures & Algorithms</span><span>Digital Logic Design</span><span>DBMS</span><span>Data Communication & Networks</span><span>Operating Systems</span><span>Algorithm Analysis</span><span>Computer Architecture</span></div>
+        </div>
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>◇</span><h3>Web & Database</h3></div>
+          <div class="skill-tags"><span>HTML & CSS</span><span>SQL & Database Concepts</span><span>Relational Database Fundamentals</span><span>Website Structure & Styling</span></div>
+        </div>
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>#</span><h3>Tools & Technologies</h3></div>
+          <div class="skill-tags"><span>Linux</span><span>Bash Scripting</span><span>Git & GitHub</span><span>Godot Engine</span><span>Raylib</span><span>Canva</span></div>
+        </div>
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>∑</span><h3>Mathematics & Analytical</h3></div>
+          <div class="skill-tags"><span>Calculus</span><span>Mathematical Problem-Solving</span><span>Logical Reasoning</span><span>Analytical Thinking</span></div>
+        </div>
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>@</span><h3>Leadership & Creative</h3></div>
+          <div class="skill-tags"><span>Team Leadership</span><span>Project Management</span><span>Team Coordination</span><span>Graphic Designing</span><span>Poster & Card Design</span><span>Creative Thinking</span><span>Research & Technical Documentation</span></div>
+        </div>
+      </div>
+      <p class="small-note">Areas of interest: Cybersecurity · Artificial Intelligence & Machine Learning · Game Development.</p>
+    </section>
+
+    <!-- PROJECTS PAGE -->
+    <section class="page" id="projects">
+      <div class="page-heading">
+        <h2>Featured <span>projects</span></h2>
+        <p>Pick a project to open its file.</p>
+      </div>
+      <div class="projects-grid">
+        <button class="project-card" data-project="runner">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/godot-runner.jpg" alt="Godot 3D Infinite Run game cover" loading="lazy"><small>GODOT · 3D</small></div>
+          <div class="project-info"><h3>3D Endless Running Game</h3><p>A Subway Surfers-inspired 3D endless runner built in Godot, with coins, high scores and smooth lane-based gameplay.</p><span class="view-project">View details ↗</span></div>
+        </button>
+        <button class="project-card" data-project="website">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/abaya-store.jpg" alt="Abaya store website with product cards and order buttons" loading="lazy"><small>HTML · CSS</small></div>
+          <div class="project-info"><h3>Personal Website</h3><p>One of my first front-end projects, built in my first semester to learn webpage structure and styling with HTML and CSS.</p><span class="view-project">View details ↗</span></div>
+        </button>
+        <button class="project-card" data-project="movie">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/animeflix.jpg" alt="Animeflix movie database website search page" loading="lazy"><small>DBMS</small></div>
+          <div class="project-info"><h3>Movie Database Website</h3><p>A movie website built as a DBMS project, turning database theory into a working application that stores and shows movie information.</p><span class="view-project">View details ↗</span></div>
+        </button>
+        <button class="project-card" data-project="dsa">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/dsa-project.jpg" alt="Binary tree, sorted array and bar chart illustrating data structures and algorithms" loading="lazy"><small>C++ · DSA</small></div>
+          <div class="project-info"><h3>Data Structures & Algorithms</h3><p>A C++ project applying data structures and algorithms, with a focus on problem-solving, efficiency and time complexity.</p><span class="view-project">View details ↗</span></div>
+        </button>
+        <button class="project-card" data-project="robots">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/robots-report.jpg" alt="Robot surrounded by five research papers" loading="lazy"><small>RESEARCH · INS</small></div>
+          <div class="project-info"><h3>Automated Robots Report</h3><p>A structured research report on automated robotics, built by reviewing and combining findings from five research papers.</p><span class="view-project">View details ↗</span></div>
+        </button>
+        <button class="project-card" data-project="stopwatch">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/dld-stopwatch-circuit.png" alt="Circuit diagram of the digital stopwatch with 74LS93D counters and 74LS74N flip-flops" loading="lazy"><small>DLD</small></div>
+          <div class="project-info"><h3>Digital Stopwatch</h3><p>A digital stopwatch designed with logic components and timing circuits, turning digital logic theory into a working project.</p><span class="view-project">View details ↗</span></div>
+        </button>
+        <button class="project-card" data-project="car">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/electric-car.jpg" alt="Physics 101 electric car project on a lab table" loading="lazy"><small>PHYSICS</small></div>
+          <div class="project-info"><h3>Electric Car</h3><p>A hands-on physics project where our team designed and built a working electric car to explore energy and motion.</p><span class="view-project">View details ↗</span></div>
+        </button>
+        <button class="project-card" data-project="network">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/network-topology.jpg" alt="Star, ring and bus network topologies" loading="lazy"><small>DCN</small></div>
+          <div class="project-info"><h3>Network Topology Project</h3><p>A networking project exploring different network topologies and how devices are organized to communicate.</p><span class="view-project">View details ↗</span></div>
+        </button>
+        <button class="project-card" data-project="raylib">
+          <div class="project-art has-img"><span class="art-scan"></span><img src="./images/rabbit-runner.jpg" alt="Rabbit Forest Runner start screen" loading="lazy"><small>C++ · RAYLIB</small></div>
+          <div class="project-info"><h3>Rabbit Forest Runner</h3><p>Rabbit Forest Runner: a pixel-style running game built from scratch in C++ with Raylib.</p><span class="view-project">View details ↗</span></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- PROJECT DETAIL PAGE -->
+    <section class="page" id="project-detail">
+      <div class="detail-nav">
+        <button class="back-link" type="button" data-page="projects" aria-label="Back to all projects"><span class="back-arrow">←</span> All projects</button>
+      </div>
+      <div id="projectDetailContent" class="project-detail-content"></div>
+      <div class="detail-nav detail-nav-bottom">
+        <button class="back-link" type="button" data-page="projects" aria-label="Back to all projects"><span class="back-arrow">←</span> Back to all projects</button>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS PAGE -->
+    <section class="page" id="achievements">
+      <div class="page-heading">
+        <h2>Achievements & <span>certifications</span></h2>
+        <p>Learning milestones and experiences along the way.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>#</span><h3>Certifications</h3></div>
+          <div class="skill-tags"><span>Cisco Certification – Object-Oriented Programming (C++)</span><span>Cisco Certification – Data Communication & Networks (DCN)</span></div>
+        </div>
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>{ }</span><h3>Academic Results</h3></div>
+          <div class="skill-tags"><span>CGPA 3.99 / 4.00</span><span>4.00 GPA in the latest semester</span><span>Consistent academic performance</span></div>
+        </div>
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>@</span><h3>Leadership</h3></div>
+          <div class="skill-tags"><span>Class Representative (CR) multiple times</span><span>Project lead in academic projects</span><span>Team coordination and task management</span></div>
+        </div>
+        <div class="hud skill-group">
+          <div class="skill-group-heading"><span>◈</span><h3>Projects</h3></div>
+          <div class="skill-tags"><span>Multiple academic projects completed in technical and creative domains</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section class="page" id="contact">
+      <div class="page-heading">
+        <h2>Let's <span>connect</span></h2>
+        <p>Have a question, idea or opportunity? Feel free to reach out.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="hud contact-info">
+          <div class="card-body">
+          <h3>Get in touch</h3>
+          <p>I'm always interested in learning, collaborating, exploring new technologies and working on innovative ideas. Let's connect and create something meaningful.</p>
+          <a class="contact-line" href="mailto:zahideman888@gmail.com">✉ <span>zahideman888@gmail.com</span></a>
+          <a class="contact-line" href="https://github.com/EmanZahid88" target="_blank" rel="noopener">⌘ <span>github.com/EmanZahid88</span></a>
+          <a class="contact-line" href="https://www.linkedin.com/in/eman-zahid-39b575403/" target="_blank" rel="noopener">in <span>linkedin.com/in/eman-zahid-39b575403</span></a>
+          </div>
+        </div>
+        <form class="hud contact-form" id="contactForm">
+          <div class="win-bar"><i></i><i></i><i></i><span></span></div>
+          <label for="senderName">Your name</label>
+          <input id="senderName" name="name" placeholder="Enter your name" required>
+          <label for="senderEmail">Your email</label>
+          <input id="senderEmail" name="email" type="email" placeholder="Enter your email" required>
+          <label for="senderMessage">Message</label>
+          <textarea id="senderMessage" name="message" rows="4" placeholder="Write your message..." required></textarea>
+          <button class="primary-btn" type="button" id="sendButton">Send message ↗</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite">Your message is sent by email through FormSubmit.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Eman Zahid</span>
+    <span>Built with curiosity and code</span>
+    <button data-page="home">Back to home ↑</button>
+  </footer>
+
+  <!-- LOADING SCENE: the robot waits, then runs into the portal -->
+  <div class="transition-overlay" id="transitionOverlay" aria-hidden="true">
+    <div class="portal-grid"></div>
+    <div class="portal"><div class="portal-swirl"></div></div>
+    <div class="transit-speech" id="transitSpeech" aria-hidden="true"></div>
+    <div class="transit-robot" id="transitRobotWrap">
+      <div class="robot" id="transitRobot" aria-hidden="true"></div>
+    </div>
+    <div class="portal-flash"></div>
+    <div class="loader" role="status">
+      <span class="transition-caption" id="transitionCaption">LOADING…</span>
+      <div class="loader-bar"><i id="loaderFill"></i></div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND MUSIC: on/off button and a choice of two styles -->
+  <div class="music-dock" id="musicDock">
+    <div class="music-styles" role="group" aria-label="Music style">
+      <button class="music-style" type="button" data-music-style="pixel" aria-pressed="false">Pixel</button>
+      <button class="music-style" type="button" data-music-style="happy" aria-pressed="true">Happy</button>
+    </div>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn background music on">
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="music-label" id="musicLabel">Music off</span>
+    </button>
+  </div>
+
+  <!-- SIDE GUIDE: the robot that stands at the side on every page after home -->
+  <aside class="side-guide" id="sideGuide" aria-hidden="true">
+    <div class="guide-ring" id="guideRing"></div>
+    <div class="guide-pop" id="guidePop">
+      <div class="guide-scale">
+        <div class="robot" id="sideRobot" role="button" tabindex="0" aria-label="Robot guide. Click to hear a tip."></div>
+      </div>
+    </div>
+    <div class="guide-speech" id="guideSpeech" aria-live="polite"></div>
+  </aside>
+
+  <!-- CUSTOM ANIMATED ROBOT CURSOR -->
+  <div class="cursor-character" id="cursorCharacter" aria-hidden="true">
+    <div class="cursor-sparkle sparkle-one">✦</div>
+    <div class="cursor-sparkle sparkle-two">✧</div>
+    <div class="cursor-bot">
+      <div class="cursor-antenna"><span></span></div>
+      <div class="cursor-bot-ear ear-one"></div>
+      <div class="cursor-bot-ear ear-two"></div>
+      <div class="cursor-bot-head">
+        <div class="cursor-bot-face">
+          <i></i><i></i>
+          <span></span>
+        </div>
+      </div>
+      <div class="cursor-bot-body">
+        <b>✦</b>
+      </div>
+      <div class="cursor-bot-arm arm-one"></div>
+      <div class="cursor-bot-arm arm-two"></div>
+    </div>
+    <div class="cursor-trail"></div>
+  </div>
+  <div class="cursor-burst" id="cursorBurst" aria-hidden="true"></div>
+
+</body>
+</html>
